@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Directory</title>
+    <style>
+        .filter-form {
+            margin-bottom: 20px;
+        }
+        .pagination {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Course Directory</h1>
+
+    <form method="get" class="filter-form">
+        Category:
+        <select name="category">
+            <option value="">All</option>
+            {% for value, name in categories %}
+                <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        Level:
+        <select name="level">
+            <option value="">All</option>
+            {% for value, name in levels %}
+                <option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <ul>
+        {% for course in page_obj %}
+            <li>
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.description }}</p>
+                <p><strong>Category:</strong> {{ course.category }} | <strong>Level:</strong> {{ course.level }}</p>
+            </li>
+        {% empty %}
+            <li>No courses found.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="pagination">
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+        <br>
+        {% if page_obj.has_previous %}
+            <a href="?{% if selected_category %}category={{ selected_category }}&{% endif %}
+                       {% if selected_level %}level={{ selected_level }}&{% endif %}
+                       page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+            <a href="?{% if selected_category %}category={{ selected_category }}&{% endif %}
+                       {% if selected_level %}level={{ selected_level }}&{% endif %}
+                       page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+</body>
+</html>
